@@ -20,6 +20,7 @@ public class Toss : MonoBehaviour
 
     public Rigidbody2D rbAxe;
     public GameObject goAxe;
+   
 
    
 
@@ -37,6 +38,19 @@ public class Toss : MonoBehaviour
         Rzut();
         Powrot();
     }
+
+    
+
+
+
+
+
+
+
+
+
+
+
     void Rzut()
     {
         if(wyposarzony)
@@ -74,6 +88,7 @@ public class Toss : MonoBehaviour
         {
             if(Input.GetKey(KeyCode.Mouse1))
             {
+                rbAxe.constraints = RigidbodyConstraints2D.None;
                 goAxe.GetComponent<BoxCollider2D>().enabled = false;
                 Vector2  kierunek = ((Vector2)hand.transform.position - rbAxe.position).normalized;
                 float iloscRotacji = Vector3.Cross(kierunek,transform.up).z;

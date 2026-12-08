@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 23396882}
   m_Layer: 3
   m_Name: platform (3)
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -540,7 +540,7 @@ GameObject:
   - component: {fileID: 990177435}
   m_Layer: 3
   m_Name: platform (5)
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -670,7 +670,7 @@ GameObject:
   - component: {fileID: 1040986285}
   m_Layer: 3
   m_Name: platform (6)
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -800,7 +800,7 @@ GameObject:
   - component: {fileID: 1186213753}
   m_Layer: 3
   m_Name: platform (11)
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -960,7 +960,7 @@ GameObject:
   - component: {fileID: 1636486854}
   m_Layer: 3
   m_Name: platform (7)
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1089,7 +1089,8 @@ GameObject:
   - component: {fileID: 1689876357}
   - component: {fileID: 1689876358}
   - component: {fileID: 1689876359}
-  m_Layer: 3
+  - component: {fileID: 1689876360}
+  m_Layer: 7
   m_Name: Axe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1235,6 +1236,20 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1689876360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689876355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f41409b10d390a74981b5d92b1e42f21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skryptRzutu: {fileID: 0}
+  rb: {fileID: 1689876358}
 --- !u!1 &1777911607
 GameObject:
   m_ObjectHideFlags: 0
@@ -1248,7 +1263,7 @@ GameObject:
   - component: {fileID: 1777911608}
   m_Layer: 3
   m_Name: platform (1)
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1383,7 +1398,7 @@ GameObject:
   - component: {fileID: 2111224286}
   m_Layer: 3
   m_Name: platform (8)
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1715,6 +1730,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 1311684412011874989, guid: 8dda14ac9a8e246488d5f0d77e7de3a6, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 3586398177149666642, guid: 8dda14ac9a8e246488d5f0d77e7de3a6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1950,6 +1969,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2061395095066657610, guid: 595b9c76ec8ba804a82416c3c6b61775, type: 3}
+      propertyPath: axeLayer.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
     - target: {fileID: 5874315021106753734, guid: 595b9c76ec8ba804a82416c3c6b61775, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2068,6 +2091,10 @@ PrefabInstance:
     - target: {fileID: 8072005383323918319, guid: 650e58deab16985429f79088b37abdf0, type: 3}
       propertyPath: m_Name
       value: platform
+      objectReference: {fileID: 0}
+    - target: {fileID: 8072005383323918319, guid: 650e58deab16985429f79088b37abdf0, type: 3}
+      propertyPath: m_TagString
+      value: Platform
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

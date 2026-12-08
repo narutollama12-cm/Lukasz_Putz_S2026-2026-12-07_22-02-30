@@ -14,6 +14,7 @@ public class graczek : MonoBehaviour
      public Rigidbody2D rb;
      
      public LayerMask groundLayer;
+     public LayerMask axeLayer;
      public Transform groundCheckPos;
      public Vector2 groundCheckSize = new Vector2(0.5f , 0.05f);
      public float slowmowlocie = 2f;
@@ -112,7 +113,7 @@ public class graczek : MonoBehaviour
     }
     private bool Uziemiony()
     {
-        if(Physics2D.OverlapBox(groundCheckPos.position, groundCheckSize,0, groundLayer))
+        if(Physics2D.OverlapBox(groundCheckPos.position, groundCheckSize,0, groundLayer) || Physics2D.OverlapBox(groundCheckPos.position, groundCheckSize,0, axeLayer) )
         {
             return true;
         }
