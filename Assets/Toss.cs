@@ -15,11 +15,14 @@ public class Toss : MonoBehaviour
     public float predkoscPowrotu = 50;
     public float rotateSpeed = 200f;
     private bool wyposarzony;
+    private bool uziemionyAxe = false;
 
 
 
     public Rigidbody2D rbAxe;
     public GameObject goAxe;
+
+    public Rigidbody2D rbGracz;
    
 
    
@@ -37,7 +40,24 @@ public class Toss : MonoBehaviour
     {
         Rzut();
         Powrot();
+        AxeUziemiony();
+        Przyzwanie();
     }
+
+    void AxeUziemiony()
+    {
+        if(rbAxe.constraints == RigidbodyConstraints2D.FreezeAll)
+        {
+            uziemionyAxe = true;
+        }
+        else
+        {
+            uziemionyAxe = false;
+        }
+
+
+    }
+    
 
     
 
@@ -112,6 +132,33 @@ public class Toss : MonoBehaviour
             }
 
             }
+            
+        }
+    }
+    void Przyzwanie()
+    {
+        if(!wyposarzony && uziemionyAxe)
+        {
+            Debug.Log("stan");
+            if(Input.GetKey(KeyCode.Mouse0))
+            {
+                Debug.Log("stan2");
+                 Vector2  kierunek = ((Vector2)rbAxe.transform.position - rbGracz.position).normalized;
+                float iloscRotacji = Vector3.Cross(kierunek,transform.up).z;
+                rbGracz.angularVelocity = -iloscRotacji *rotateSpeed;
+
+                rbGracz.velocity =  kierunek *  predkoscPowrotu;
+
+
+
+
+               
+
+                
+
+            }
+            
+            
             
         }
     }

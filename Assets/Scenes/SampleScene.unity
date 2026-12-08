@@ -947,6 +947,12 @@ MonoBehaviour:
   rotateSpeed: 200
   rbAxe: {fileID: 1689876358}
   goAxe: {fileID: 1689876355}
+  rbGracz: {fileID: 1437759030}
+--- !u!50 &1437759030 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 8929211576300938172, guid: 595b9c76ec8ba804a82416c3c6b61775, type: 3}
+  m_PrefabInstance: {fileID: 7335601980153471473}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1636486853
 GameObject:
   m_ObjectHideFlags: 0
