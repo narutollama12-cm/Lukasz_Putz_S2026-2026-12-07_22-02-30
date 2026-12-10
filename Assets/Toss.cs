@@ -16,6 +16,7 @@ public class Toss : MonoBehaviour
     public float rotateSpeed = 200f;
     private bool wyposarzony;
     private bool uziemionyAxe = false;
+    public float jumppadforce = 7;
 
 
 
@@ -23,6 +24,10 @@ public class Toss : MonoBehaviour
     public GameObject goAxe;
 
     public Rigidbody2D rbGracz;
+
+    public Collider2D coGracz;
+     public Collider2D coAxe;
+
    
 
    
@@ -49,6 +54,11 @@ public class Toss : MonoBehaviour
         if(rbAxe.constraints == RigidbodyConstraints2D.FreezeAll)
         {
             uziemionyAxe = true;
+            Physics2D.IgnoreCollision(coAxe,coGracz,false);
+            if(goAxe.transform.localScale.x <1)
+            {
+            goAxe.transform.localScale += new Vector3(1f, 0f, 0f);
+            }
         }
         else
         {
@@ -57,9 +67,23 @@ public class Toss : MonoBehaviour
 
 
     }
-    
 
-    
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("axe") && uziemionyAxe)
+        {
+           
+             rbGracz.AddForce(Vector3.up * jumppadforce , ForceMode2D.Impulse);
+            
+        }
+    }
+
+
+
+
+
+
+
 
 
 
@@ -88,6 +112,7 @@ public class Toss : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.Mouse0))
         {
+            Physics2D.IgnoreCollision(coAxe,coGracz,true);
             Debug.Log("rzut");
             rbAxe.bodyType = RigidbodyType2D.Dynamic;
             wyposarzony = false;
@@ -119,6 +144,10 @@ public class Toss : MonoBehaviour
 
 
              rbAxe.velocity =  kierunek *  predkoscPowrotu;
+              if(goAxe.transform.localScale.x >1)
+                {
+                     goAxe.transform.localScale -= new Vector3(1f, 0f, 0f);
+                }
 
             if(Vector2.Distance(goAxe.transform.position,hand.transform.position) <= 0.5f)
             {
@@ -139,10 +168,10 @@ public class Toss : MonoBehaviour
     {
         if(!wyposarzony && uziemionyAxe)
         {
-            Debug.Log("stan");
+            
             if(Input.GetKey(KeyCode.Mouse0))
             {
-                Debug.Log("stan2");
+               
                  Vector2  kierunek = ((Vector2)rbAxe.transform.position - rbGracz.position).normalized;
                 float iloscRotacji = Vector3.Cross(kierunek,transform.up).z;
                 rbGracz.angularVelocity = -iloscRotacji *rotateSpeed;

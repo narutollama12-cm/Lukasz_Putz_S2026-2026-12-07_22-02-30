@@ -113,7 +113,7 @@ public class graczek : MonoBehaviour
     }
     private bool Uziemiony()
     {
-        if(Physics2D.OverlapBox(groundCheckPos.position, groundCheckSize,0, groundLayer) || Physics2D.OverlapBox(groundCheckPos.position, groundCheckSize,0, axeLayer) )
+        if(Physics2D.OverlapBox(groundCheckPos.position, groundCheckSize,0, groundLayer) )
         {
             return true;
         }
@@ -128,6 +128,7 @@ public class graczek : MonoBehaviour
            skryptLogiki.Koniec();
            
         }
+       
     }
    
 
