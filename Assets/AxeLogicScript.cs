@@ -9,6 +9,7 @@ public class AxeLogicScript : MonoBehaviour
 
     public Toss skryptRzutu;
     public Rigidbody2D rb;
+     
     // Start is called before the first frame update
     void Start()
     {
@@ -36,6 +37,7 @@ public class AxeLogicScript : MonoBehaviour
          
           
           rb.constraints = RigidbodyConstraints2D.FreezeAll;
+           
 
           
 

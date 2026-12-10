@@ -9,6 +9,7 @@ TagManager:
   - axe
   - RP
   - deathzone
+  - Room
   layers:
   - Default
   - TransparentFX

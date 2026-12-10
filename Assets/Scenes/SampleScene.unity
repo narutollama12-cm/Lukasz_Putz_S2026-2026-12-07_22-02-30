@@ -466,9 +466,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 417612943893469403, guid: 089ca143b1039e64281a0788fb6f82e1, type: 3}
+      propertyPath: rpPoint
+      value: 
+      objectReference: {fileID: 2058232808}
     - target: {fileID: 2553969525339191177, guid: 089ca143b1039e64281a0788fb6f82e1, type: 3}
       propertyPath: m_Name
       value: Room3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553969525339191177, guid: 089ca143b1039e64281a0788fb6f82e1, type: 3}
+      propertyPath: m_TagString
+      value: Room
       objectReference: {fileID: 0}
     - target: {fileID: 3173296988201425735, guid: 089ca143b1039e64281a0788fb6f82e1, type: 3}
       propertyPath: m_Name
@@ -1062,6 +1070,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rbGracz: {fileID: 1437759030}
+  respawnPoint: {fileID: 1863676671}
+  player: {fileID: 1437759016}
 --- !u!60 &800930506
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1624,6 +1634,18 @@ BoxCollider2D:
   m_CorrespondingSourceObject: {fileID: 5622447855606058254, guid: 595b9c76ec8ba804a82416c3c6b61775, type: 3}
   m_PrefabInstance: {fileID: 7335601980153471473}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1437759035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437759016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa0673b4be559e54cbd7c153f693e1cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1484372954
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2295,46 +2317,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 784120164}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2013174891 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1231400351466190692, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
-  m_PrefabInstance: {fileID: 2865657081289442014}
-  m_PrefabAsset: {fileID: 0}
---- !u!58 &2013174895
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2013174891}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.10000002
 --- !u!1 &2058232807
 GameObject:
   m_ObjectHideFlags: 0
@@ -2577,29 +2559,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: korona
       objectReference: {fileID: 0}
-    - target: {fileID: 2136945569063531826, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
-      propertyPath: m_SpriteTilingProperty.pivot.y
-      value: 0.28866667
-      objectReference: {fileID: 0}
-    - target: {fileID: 2136945569063531826, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.x
+    - target: {fileID: 5516971621475192850, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
+      propertyPath: m_IsTrigger
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2136945569063531826, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5298062613094691939, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-    - target: {fileID: 7850982019574522942, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 7.072858
-      objectReference: {fileID: 0}
-    - target: {fileID: 7850982019574522942, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 6.959885
       objectReference: {fileID: 0}
     - target: {fileID: 7850982019574522942, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2641,14 +2603,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 2136945569063531826, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1231400351466190692, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2013174895}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
 --- !u!1001 &2968558797931703905
 PrefabInstance:
@@ -2658,9 +2616,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 417612943893469403, guid: 089ca143b1039e64281a0788fb6f82e1, type: 3}
+      propertyPath: rpPoint
+      value: 
+      objectReference: {fileID: 470173750}
     - target: {fileID: 2553969525339191177, guid: 089ca143b1039e64281a0788fb6f82e1, type: 3}
       propertyPath: m_Name
       value: Room2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553969525339191177, guid: 089ca143b1039e64281a0788fb6f82e1, type: 3}
+      propertyPath: m_TagString
+      value: Room
       objectReference: {fileID: 0}
     - target: {fileID: 5695013791912777784, guid: 089ca143b1039e64281a0788fb6f82e1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2738,6 +2704,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Room1
       objectReference: {fileID: 0}
+    - target: {fileID: 914627683541271625, guid: 3a7ffbf49e0bb674ab0efb17b301de3b, type: 3}
+      propertyPath: m_TagString
+      value: Room
+      objectReference: {fileID: 0}
+    - target: {fileID: 1962519408989983202, guid: 3a7ffbf49e0bb674ab0efb17b301de3b, type: 3}
+      propertyPath: rpPoint
+      value: 
+      objectReference: {fileID: 1863676671}
     - target: {fileID: 2144667864386497253, guid: 3a7ffbf49e0bb674ab0efb17b301de3b, type: 3}
       propertyPath: m_ScreenX
       value: -0.5
@@ -2922,7 +2896,15 @@ PrefabInstance:
     - target: {fileID: 1321586188922902911, guid: d57383bdd3f0c9347b59f733fe055a15, type: 3}
       propertyPath: meta
       value: 
-      objectReference: {fileID: 2013174891}
+      objectReference: {fileID: 1231400351466190692, guid: dad7929846b39e24d8f8c9e132cf4d72, type: 3}
+    - target: {fileID: 1321586188922902911, guid: d57383bdd3f0c9347b59f733fe055a15, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1437759016}
+    - target: {fileID: 1321586188922902911, guid: d57383bdd3f0c9347b59f733fe055a15, type: 3}
+      propertyPath: rbGracz
+      value: 
+      objectReference: {fileID: 1437759030}
     - target: {fileID: 1321586188922902911, guid: d57383bdd3f0c9347b59f733fe055a15, type: 3}
       propertyPath: koniecgry
       value: 
@@ -3083,11 +3065,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7806132087308806932, guid: 595b9c76ec8ba804a82416c3c6b61775, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -23.07
+      value: -6.57
       objectReference: {fileID: 0}
     - target: {fileID: 7806132087308806932, guid: 595b9c76ec8ba804a82416c3c6b61775, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.7
+      value: 5.14
       objectReference: {fileID: 0}
     - target: {fileID: 7806132087308806932, guid: 595b9c76ec8ba804a82416c3c6b61775, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3135,6 +3117,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5874315021106753734, guid: 595b9c76ec8ba804a82416c3c6b61775, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1437759025}
+    - targetCorrespondingSourceObject: {fileID: 5874315021106753734, guid: 595b9c76ec8ba804a82416c3c6b61775, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1437759035}
   m_SourcePrefab: {fileID: 100100000, guid: 595b9c76ec8ba804a82416c3c6b61775, type: 3}
 --- !u!1001 &7769024104234557192
 PrefabInstance:

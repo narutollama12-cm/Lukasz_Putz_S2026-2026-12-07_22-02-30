@@ -5,6 +5,7 @@ using UnityEngine;
 public class RoomScript : MonoBehaviour
 {
    public GameObject vCam;
+   public Transform rpPoint;
 
     private void OnTriggerEnter2D(Collider2D other)
     {

@@ -10,6 +10,8 @@ public class Logika : MonoBehaviour
 {
      public GameObject koniecgry;
      public GameObject meta;
+     public GameObject player;
+     public Rigidbody2D rbGracz;
     void Start()
     {
         
@@ -26,11 +28,19 @@ public class Logika : MonoBehaviour
     public void RestartGry()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        player.GetComponent<graczek>().enabled  = true;
+         player.GetComponent<Toss>().enabled  = true;
+         rbGracz.constraints = RigidbodyConstraints2D.None;
+
     }
 
     public void Koniec()
     {
         koniecgry.SetActive(true);
+        player.GetComponent<graczek>().enabled  = false;
+        player.GetComponent<Toss>().enabled  = false;
+        rbGracz.constraints = RigidbodyConstraints2D.FreezeAll;
+
     }
 
 

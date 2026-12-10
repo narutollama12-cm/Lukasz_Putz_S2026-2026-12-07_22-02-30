@@ -26,10 +26,6 @@ public class fizyka : MonoBehaviour
             rb.velocity += Vector2.up * Physics2D.gravity.y * (spadek - 1) * Time.deltaTime;
 
         }
-        else if(rb.velocity.y > 0 && !Input.GetKey(KeyCode.Space))
-        {
-            rb.velocity += Vector2.up * Physics2D.gravity.y * (niskiskok - 1) * Time.deltaTime;
-        }
-
+       
     }
 }
