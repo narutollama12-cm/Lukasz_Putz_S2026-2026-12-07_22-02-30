@@ -1,0 +1,27 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class StartExitSceipt : MonoBehaviour
+{
+
+    public void Start2()
+    {
+        SceneManager.LoadScene("SampleScene");
+
+    }
+
+    public void  Exit()
+    {
+    #if UNITY_EDITOR
+    UnityEditor.EditorApplication.isPlaying = false;
+
+    #endif
+    Application.Quit();
+        
+    }
+
+
+
+}

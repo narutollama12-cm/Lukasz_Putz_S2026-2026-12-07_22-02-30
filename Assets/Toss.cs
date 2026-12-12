@@ -11,12 +11,14 @@ public class Toss : MonoBehaviour
 
 
     public float odleglosc =5;
-    public float tossForce =10;
+    public float MaxtossForce =20;
     public float predkoscPowrotu = 50;
     public float rotateSpeed = 200f;
     private bool wyposarzony;
     private bool uziemionyAxe = false;
     public float jumppadforce = 7;
+    [SerializeField]  private float tossForce =5;
+    public float deltaForce = 5;
 
 
 
@@ -38,6 +40,7 @@ public class Toss : MonoBehaviour
     {
         wyposarzony = true;
       rbAxe.bodyType = RigidbodyType2D.Kinematic;
+      tossForce = 5;
 
     }
     
@@ -110,7 +113,13 @@ public class Toss : MonoBehaviour
 
         hand.transform.rotation = Quaternion.Euler(0,0,kat);
 
-        if(Input.GetKeyDown(KeyCode.Mouse0))
+        if(Input.GetKey(KeyCode.Mouse0) && tossForce < MaxtossForce)
+            {
+                tossForce += Time.deltaTime *deltaForce;
+
+            }
+
+        if(Input.GetKeyUp(KeyCode.Mouse0))
         {
             Physics2D.IgnoreCollision(coAxe,coGracz,true);
             Debug.Log("rzut");
@@ -118,6 +127,8 @@ public class Toss : MonoBehaviour
             wyposarzony = false;
 
             rbAxe.AddForce(kierunekRzutu *tossForce,ForceMode2D.Impulse);
+            tossForce =5;
+            
 
             goAxe.GetComponent<BoxCollider2D>().enabled = true;
 

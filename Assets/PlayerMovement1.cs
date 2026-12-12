@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Serialization;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEditor.Callbacks;
 using UnityEngine;
@@ -62,6 +63,8 @@ public class graczek : MonoBehaviour
      float horizontal = Input.GetAxis("Horizontal");
      if(skryptLogiki.koniecgry.activeSelf == false)
         {
+           
+
             if(Uziemiony())
         {
                 rb.velocity = new Vector2(horizontal * speed,rb.velocity.y);
@@ -104,7 +107,17 @@ public class graczek : MonoBehaviour
        
         
         }
+        if(Input.GetKeyUp(KeyCode.Space) && rb.velocity.y >0f)
+            {
+                rb.velocity = new Vector2(0,rb.velocity.y);
+            }
+
+
+
+
+
         }
+
     }
     private void OnDrawGizmoSelected()
     {
