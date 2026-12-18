@@ -9,6 +9,8 @@ public class AxeLogicScript : MonoBehaviour
 
     public Toss skryptRzutu;
     public Rigidbody2D rb;
+     public Sprite[] sprityAxu;
+     private Sprite curSprite;
      
     // Start is called before the first frame update
     void Start()
@@ -19,6 +21,13 @@ public class AxeLogicScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Input.GetKeyDown(KeyCode.Mouse1))
+            {
+                curSprite = sprityAxu[0];
+                 gameObject.GetComponent<SpriteRenderer>().sprite = curSprite;
+                 gameObject.GetComponent<SpriteRenderer>().sortingOrder = 3;
+            }
+        
         
     }
 
@@ -37,15 +46,24 @@ public class AxeLogicScript : MonoBehaviour
          
           
           rb.constraints = RigidbodyConstraints2D.FreezeAll;
+
+          curSprite = sprityAxu[1];
+          gameObject.GetComponent<SpriteRenderer>().sprite = curSprite;
+          gameObject.GetComponent<SpriteRenderer>().sortingOrder = 0;
+
+
+
            
 
           
 
         }
-        }
+        
+        
 
         
 
+    }
     }
 
      

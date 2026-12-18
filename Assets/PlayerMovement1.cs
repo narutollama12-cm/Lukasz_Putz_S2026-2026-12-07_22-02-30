@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Serialization;
+using Cinemachine;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 
@@ -13,6 +14,7 @@ public class graczek : MonoBehaviour
      public float speed = 5;
      public float jumpForce = 10;
      public Rigidbody2D rb;
+     bool isFacingRight = true;
      
      public LayerMask groundLayer;
      public LayerMask axeLayer;
@@ -23,6 +25,7 @@ public class graczek : MonoBehaviour
 
      private float coyotTime = 0.2f;
      private float coyotelicznik;
+     
      
      public Logika skryptLogiki;
 
@@ -36,6 +39,7 @@ public class graczek : MonoBehaviour
     void Start()
     {
         skryptLogiki = GameObject.FindGameObjectWithTag("logic").GetComponent<Logika>();
+       
          
     }
 
@@ -44,6 +48,7 @@ public class graczek : MonoBehaviour
         
         Move();
         jump();
+        Obrot();
        
         
        
@@ -60,17 +65,19 @@ public class graczek : MonoBehaviour
     {
     
     
-     float horizontal = Input.GetAxis("Horizontal");
+     
      if(skryptLogiki.koniecgry.activeSelf == false)
         {
            
 
             if(Uziemiony())
         {
+             float horizontal = Input.GetAxis("Horizontal");
                 rb.velocity = new Vector2(horizontal * speed,rb.velocity.y);
         }
         else
         {
+             float horizontal = Input.GetAxis("Horizontal");
             rb.velocity = new Vector2(horizontal * speed / slowmowlocie,rb.velocity.y);
         }
             
@@ -142,6 +149,20 @@ public class graczek : MonoBehaviour
            
         }
        
+    }
+    public void Obrot()
+    {
+         float horizontal = Input.GetAxis("Horizontal");
+        if(isFacingRight && horizontal <0 || !isFacingRight && horizontal >0)
+        {
+            
+            isFacingRight = !isFacingRight;
+            Vector3 ls = transform.localScale;
+            ls.x *= -1f;
+            transform.localScale =ls;
+
+
+        }
     }
    
 

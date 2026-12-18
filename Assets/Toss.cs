@@ -28,7 +28,7 @@ public class Toss : MonoBehaviour
     public Rigidbody2D rbGracz;
 
     public Collider2D coGracz;
-     public Collider2D coAxe;
+     public BoxCollider2D coAxe;
 
    
 
@@ -58,9 +58,9 @@ public class Toss : MonoBehaviour
         {
             uziemionyAxe = true;
             Physics2D.IgnoreCollision(coAxe,coGracz,false);
-            if(goAxe.transform.localScale.x <1)
+            if(coAxe.size.x <1)
             {
-            goAxe.transform.localScale += new Vector3(1f, 0f, 0f);
+            coAxe.size += new Vector2(1f, 0f);
             }
         }
         else

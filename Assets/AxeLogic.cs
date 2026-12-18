@@ -21,6 +21,8 @@ public class AxeLogic : MonoBehaviour
         if(collision.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
             Debug.Log("oho");
+
+             
     
          skryptAxe.rbAxe.velocity = Vector2.zero;
          skryptAxe.rbAxe.angularVelocity = 0f;
